@@ -2,8 +2,7 @@ import { IconType } from "react-icons";
 import {
   SiTailwindcss, SiReact, SiVite, SiFastify, SiTypescript, SiMongodb,
   SiZod, SiJsonwebtokens, SiSwagger, SiVitest, SiDocker, SiReactrouter,
-  SiGo, SiPostgresql, SiRedis, SiAmazonsqs, SiTerraform, SiOpentelemetry,
-  SiGoogle, SiNpm, SiNatsdotio, SiK6, SiGithubactions, SiOpenapiinitiative
+  SiGo, SiPostgresql, SiRedis, SiGoogle, SiNatsdotio, SiGithubactions, SiOpenapiinitiative
 } from "react-icons/si";
 import { FaMicrosoft } from "react-icons/fa";
 import type { Lang } from "@/i18n/dictionaries";
@@ -92,7 +91,7 @@ const PROJECTS_ES: Project[] = [
     ],
     visual: {
       title: "Una API para los calendarios de Google y Outlook",
-      bgColor: "bg-[#1e3a8a]",
+      bgColor: "bg-[#134e4a]",
       image: "/relay.png",
     },
     links: {
@@ -102,21 +101,13 @@ const PROJECTS_ES: Project[] = [
   },
   {
     title: "Ledger",
-    status: "in-progress",
-    description: "Motor de pagos y billeteras con contabilidad de doble entrada, diseñado para que el dinero nunca se pierda ni se duplique, aunque lleguen peticiones repetidas o un proceso se caiga a mitad de camino.",
+    description: "Motor de billetera y pagos con contabilidad de doble entrada, el núcleo backend de una billetera digital tipo Nequi: billeteras, transferencias P2P, pagos a comercios, retenciones, reembolsos y webhooks firmados. Diseñado para que el dinero nunca se cree, se pierda ni se aplique dos veces, incluso ante peticiones repetidas o procesos que fallan a mitad de camino.",
     features: [
-      "Contabilidad de doble entrada: cada transferencia genera débito y crédito y la suma del sistema siempre es cero.",
-      "Transferencias con idempotency key y aislamiento SERIALIZABLE o bloqueos ordenados para evitar deadlocks.",
-      "Patrón outbox para publicar eventos exactamente cuando la transacción se confirma, y sagas con compensación para operaciones de varios pasos.",
-      "Conciliación nocturna que compara saldos contra movimientos y alerta si algo no cuadra; webhooks firmados hacia comercios.",
-      "Objetivo de prueba: 10.000 transferencias concurrentes con k6 sin alterar el saldo total del sistema.",
-    ],
-    roadmap: [
-      { label: "Modelo de doble entrada + transferencias idempotentes", done: false },
-      { label: "Concurrencia: bloqueos, aislamiento y tests con -race", done: false },
-      { label: "Outbox + bus de eventos + sagas", done: false },
-      { label: "Conciliación + webhooks a comercios", done: false },
-      { label: "Pruebas de carga y de caos", done: false },
+      "Libro mayor inmutable de doble entrada: cada transacción suma cero y los saldos son proyecciones que se pueden reconstruir.",
+      "Idempotency keys en cada movimiento y bloqueos de fila ordenados en PostgreSQL para evitar deadlocks y doble gasto.",
+      "Outbox transaccional hacia NATS JetStream con consumidores idempotentes, y sagas con compensación para pagos externos.",
+      "Conciliación nocturna que verifica que los libros cuadren.",
+      "Monolito modular con diseño documentado: invariantes, flujos de dinero, modelo de datos, contrato OpenAPI y ADRs.",
     ],
     techStack: [
       { name: "Go", icon: SiGo, color: "#00ADD8" },
@@ -124,14 +115,15 @@ const PROJECTS_ES: Project[] = [
       { name: "Redis", icon: SiRedis, color: "#DC382D" },
       { name: "NATS", icon: SiNatsdotio, color: "#27AAE1" },
       { name: "Docker", icon: SiDocker, color: "#2496ED" },
-      { name: "k6", icon: SiK6, color: "#7D64FF" },
-      { name: "OpenTelemetry", icon: SiOpentelemetry, color: "#F5A800" },
-      { name: "GitHub Actions", icon: SiGithubactions, color: "#2088FF" },
+      { name: "OpenAPI", icon: SiOpenapiinitiative, color: "#6BA539" },
     ],
     visual: {
       title: "Motor de pagos que nunca pierde ni duplica dinero",
-      bgColor: "bg-emerald-800",
-      image: "/img/ledger/architecture.svg",
+      bgColor: "bg-[#312e81]",
+      image: "/ledger.png",
+    },
+    links: {
+      repo: "https://github.com/sebasBetancourt/Ledger",
     },
   },
 ];
@@ -162,20 +154,13 @@ const PROJECTS_EN_TEXT: LocalizedFields[] = [
     visualTitle: "One API for Google and Outlook calendars",
   },
   {
-    description: "Payments and wallet engine with double-entry accounting, designed so money is never lost or duplicated — even with repeated requests or a process crashing halfway through.",
+    description: "Double-entry wallet and payments engine, the backend core of a digital wallet like Cash App: wallets, P2P transfers, merchant payments, holds, refunds and signed webhooks. Designed so money is never created, lost or applied twice, even with repeated requests or processes failing halfway through.",
     features: [
-      "Double-entry accounting: every transfer creates a debit and a credit, and the system always sums to zero.",
-      "Transfers with idempotency keys and SERIALIZABLE isolation or ordered locks to avoid deadlocks.",
-      "Outbox pattern to publish events exactly when the transaction commits, plus sagas with compensation for multi-step operations.",
-      "Nightly reconciliation that checks balances against entries and alerts on mismatches; signed webhooks to merchants.",
-      "Test goal: 10,000 concurrent transfers with k6 without changing the system's total balance.",
-    ],
-    roadmap: [
-      { label: "Double-entry model + idempotent transfers", done: false },
-      { label: "Concurrency: locks, isolation and -race tests", done: false },
-      { label: "Outbox + event bus + sagas", done: false },
-      { label: "Reconciliation + merchant webhooks", done: false },
-      { label: "Load and chaos testing", done: false },
+      "Immutable double-entry ledger: every transaction sums to zero and balances are projections that can be rebuilt.",
+      "Idempotency keys on every money movement and ordered row locking in PostgreSQL to prevent deadlocks and double spending.",
+      "Transactional outbox to NATS JetStream with idempotent consumers, plus sagas with compensation for external payouts.",
+      "Nightly reconciliation that verifies the books balance.",
+      "Modular monolith with a documented design: invariants, money flows, data model, OpenAPI contract and ADRs.",
     ],
     visualTitle: "A payments engine that never loses or duplicates money",
   },
