@@ -1,0 +1,2 @@
+# Copia este archivo como .dev.vars para `pnpm preview` (no se sube a git)
+GITHUB_TOKEN=tu_token_de_github

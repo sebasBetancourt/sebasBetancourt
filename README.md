@@ -24,7 +24,7 @@
 <div align="center">
 
 [![Profile views](https://komarev.com/ghpvc/?username=sebasBetancourt&label=Profile%20views&color=a855f7&style=for-the-badge)](https://github.com/sebasBetancourt)
-[![Portfolio](https://img.shields.io/badge/Portfolio-FF2D8D?style=for-the-badge&logo=vercel&logoColor=white)](https://sebas-betancourt.vercel.app/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-FF2D8D?style=for-the-badge&logo=googlechrome&logoColor=white)](https://sebasbetan.dev/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sebastian-betancourt-605654293)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:s3basbetan@gmail.com)
 
@@ -74,7 +74,7 @@ Browse and watch around **10,000** movies, series and anime, rate and review the
 ## 🧰 Tech stack
 
 <p align="left">
-  <a href="https://sebas-betancourt.vercel.app/">
+  <a href="https://sebasbetan.dev/">
     <img src="https://skillicons.dev/icons?i=go,ts,nodejs,python,postgres,mongodb,redis,docker,nginx,linux,githubactions,git,react,nextjs,tailwind&perline=8" alt="Tech stack" />
   </a>
 </p>
@@ -96,6 +96,6 @@ Browse and watch around **10,000** movies, series and anime, rate and review the
 
 <div align="center">
 
-**[Portfolio](https://sebas-betancourt.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/sebastian-betancourt-605654293) · [Email](mailto:s3basbetan@gmail.com)**
+**[Portfolio](https://sebasbetan.dev/) · [LinkedIn](https://www.linkedin.com/in/sebastian-betancourt-605654293) · [Email](mailto:s3basbetan@gmail.com)**
 
 </div>

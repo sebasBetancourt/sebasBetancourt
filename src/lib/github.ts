@@ -30,6 +30,10 @@ export type GithubActivity = {
 
 const REVALIDATE_SECONDS = 3600;
 
+// La API de GitHub rechaza (403) las peticiones sin User-Agent; en Cloudflare Workers
+// fetch no lo agrega por defecto, a diferencia de Node.js.
+const USER_AGENT = "sebasbetan.dev-portfolio";
+
 const LEVELS: Record<string, ContributionDay["level"]> = {
   NONE: 0,
   FIRST_QUARTILE: 1,
@@ -87,7 +91,7 @@ type GraphQLUser = {
 async function fetchFromGraphQL(token: string): Promise<GithubActivity> {
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "User-Agent": USER_AGENT },
     body: JSON.stringify({ query: QUERY, variables: { login: GITHUB_USER } }),
     next: { revalidate: REVALIDATE_SECONDS },
   });
@@ -127,8 +131,12 @@ async function fetchFromGraphQL(token: string): Promise<GithubActivity> {
 
 async function fetchFromPublicApis(): Promise<GithubActivity> {
   const [userRes, calendarRes] = await Promise.all([
-    fetch(`https://api.github.com/users/${GITHUB_USER}`, { next: { revalidate: REVALIDATE_SECONDS } }),
+    fetch(`https://api.github.com/users/${GITHUB_USER}`, {
+      headers: { "User-Agent": USER_AGENT },
+      next: { revalidate: REVALIDATE_SECONDS },
+    }),
     fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`, {
+      headers: { "User-Agent": USER_AGENT },
       next: { revalidate: REVALIDATE_SECONDS },
     }),
   ]);

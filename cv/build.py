@@ -24,7 +24,7 @@ CONTACT = {
     "phone": "+57 302 434 1150",
     "linkedin": "linkedin.com/in/sebastian-betancourt-605654293",
     "github": "github.com/sebasBetancourt",
-    "portfolio": "sebas-betancourt.vercel.app",
+    "portfolio": "sebasbetan.dev",
     "photo": "photo.jpg",
 }
 

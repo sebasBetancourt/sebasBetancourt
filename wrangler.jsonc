@@ -1,0 +1,37 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Worker que sirve el portafolio (Next.js adaptado con OpenNext)
+	"name": "sebasbetan-portfolio",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// OpenNext lo usa para que el Worker se llame a sí mismo (revalidación)
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "sebasbetan-portfolio"
+		}
+	],
+	"kv_namespaces": [
+		{
+			// Caché de las páginas y de /api/github (revalidate = 1 hora)
+			"binding": "NEXT_INC_CACHE_KV",
+			// Reemplaza por el id que devuelve: pnpm wrangler kv namespace create NEXT_INC_CACHE_KV
+			"id": "759a91315c80451faa7fb0836aad698d",
+			"remote": true
+		}
+	],
+	"vars": {
+		"SITE_URL": "https://sebasbetan.dev"
+	},
+	"observability": {
+		"enabled": true
+	}
+}

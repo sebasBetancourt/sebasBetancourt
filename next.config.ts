@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const nextConfig: NextConfig = {
   // ngrok / tunnels hit Next as a different Origin; without this, /_next chunks
@@ -20,3 +21,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Permite usar los bindings de Cloudflare (KV, variables) también en `next dev`
+initOpenNextCloudflareForDev();
